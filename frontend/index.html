@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickSight Dashboard & Chat Demo</title>
+    <!-- QuickSight Embedding SDK -->
+    <script src="https://unpkg.com/amazon-quicksight-embedding-sdk@2.11.0/dist/quicksight-embedding-js-sdk.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 24px;
+            margin: 0;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .user-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #667eea;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .button:hover {
+            background: #5568d3;
+        }
+
+        .button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .status {
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+            flex: 1;
+        }
+
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            display: flex;
+            gap: 20px;
+            min-height: 0;
+        }
+
+        .dashboard-container {
+            flex: 2;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .chat-container {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            min-width: 400px;
+        }
+
+        #dashboard-embed-container,
+        #chat-embed-container {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .placeholder {
+            text-align: center;
+            color: #666;
+            z-index: 1;
+            padding: 20px;
+        }
+
+        .placeholder h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .placeholder p {
+            font-size: 14px;
+        }
+
+        @media (max-width: 1200px) {
+            .content-wrapper {
+                flex-direction: column;
+            }
+            
+            .chat-container {
+                min-width: 100%;
+                min-height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚀 QuickSight Dashboard & Chat Demo</h1>
+        <div class="user-info">
+            <span id="username">Loading...</span>
+            <div class="user-icon" id="user-icon">?</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="controls">
+            <button id="load-content" class="button">Load Dashboard & Chat</button>
+            <div id="status" class="status"></div>
+        </div>
+
+        <div class="content-wrapper">
+            <div class="dashboard-container">
+                <div id="dashboard-placeholder" class="placeholder">
+                    <h2>📊 Dashboard</h2>
+                    <p>Click "Load Dashboard & Chat" to embed your QuickSight dashboard</p>
+                </div>
+                <div id="dashboard-embed-container"></div>
+            </div>
+
+            <div class="chat-container">
+                <div id="chat-placeholder" class="placeholder">
+                    <h2>💬 Chat Agent</h2>
+                    <p>Click "Load Dashboard & Chat" to embed the QuickSight chat agent</p>
+                </div>
+                <div id="chat-embed-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const { createEmbeddingContext } = QuickSightEmbedding;
+        const loadButton = document.getElementById('load-content');
+        const statusDiv = document.getElementById('status');
+        const dashboardPlaceholder = document.getElementById('dashboard-placeholder');
+        const chatPlaceholder = document.getElementById('chat-placeholder');
+        const usernameSpan = document.getElementById('username');
+        const userIcon = document.getElementById('user-icon');
+
+        let embeddingContext = null;
+        let dashboardEmbed = null;
+        let chatEmbed = null;
+
+        // Fetch and display user info on page load
+        async function loadUserInfo() {
+            try {
+                const response = await fetch('/api/user-info');
+                const data = await response.json();
+                
+                if (data.success && data.username) {
+                    usernameSpan.textContent = data.username;
+                    userIcon.textContent = data.username.charAt(0).toUpperCase();
+                } else {
+                    usernameSpan.textContent = 'Guest';
+                    userIcon.textContent = 'G';
+                }
+            } catch (error) {
+                console.error('Error loading user info:', error);
+                usernameSpan.textContent = 'Unknown';
+                userIcon.textContent = '?';
+            }
+        }
+
+        function showStatus(message, type) {
+            statusDiv.textContent = message;
+            statusDiv.className = `status ${type}`;
+            statusDiv.style.display = 'block';
+        }
+
+        function hideStatus() {
+            statusDiv.style.display = 'none';
+        }
+
+        async function embedDashboard(embedUrl) {
+            const containerDiv = document.getElementById('dashboard-embed-container');
+            
+            const frameOptions = {
+                url: embedUrl,
+                container: containerDiv,
+                height: "100%",
+                width: "100%",
+                onChange: (changeEvent, metadata) => {
+                    if (changeEvent.eventName === 'FRAME_LOADED') {
+                        console.log('✓ Dashboard frame loaded');
+                        dashboardPlaceholder.style.display = 'none';
+                    }
+                }
+            };
+
+            const contentOptions = {
+                locale: "en-US",
+                onMessage: async (messageEvent, experienceMetadata) => {
+                    if (messageEvent.eventName === 'CONTENT_LOADED') {
+                        console.log('✓ Dashboard content loaded successfully');
+                    } else if (messageEvent.eventName === 'ERROR_OCCURRED') {
+                        console.error('Dashboard error:', messageEvent.message);
+                        showStatus('Dashboard error: ' + messageEvent.message.errorCode, 'error');
+                    }
+                }
+            };
+
+            dashboardEmbed = await embeddingContext.embedDashboard(frameOptions, contentOptions);
+        }
+
+        async function embedChat(embedUrl) {
+            const containerDiv = document.getElementById('chat-embed-container');
+            
+            const frameOptions = {
+                url: embedUrl,
+                container: containerDiv,
+                height: "100%",
+                width: "100%",
+                onChange: (changeEvent, metadata) => {
+                    if (changeEvent.eventName === 'FRAME_LOADED') {
+                        console.log('✓ Chat frame loaded');
+                        chatPlaceholder.style.display = 'none';
+                    }
+                }
+            };
+
+            const contentOptions = {
+                onMessage: async (messageEvent, experienceMetadata) => {
+                    if (messageEvent.eventName === 'CONTENT_LOADED') {
+                        console.log('✓ Chat content loaded successfully');
+                    } else if (messageEvent.eventName === 'ERROR_OCCURRED') {
+                        console.error('Chat error:', messageEvent.message);
+                        showStatus('Chat error: ' + messageEvent.message.errorCode, 'error');
+                    }
+                }
+            };
+
+            chatEmbed = await embeddingContext.embedQuickChat(frameOptions, contentOptions);
+        }
+
+        async function loadContent() {
+            try {
+                loadButton.disabled = true;
+                showStatus('Generating embed URLs...', 'loading');
+
+                // Create embedding context if not already created
+                if (!embeddingContext) {
+                    embeddingContext = await createEmbeddingContext({
+                        onChange: (changeEvent, metadata) => {
+                            console.log('Context change:', changeEvent.eventName);
+                        }
+                    });
+                }
+
+                // Call backend API to get embed URLs
+                const response = await fetch('/api/embed-url');
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.message || 'Failed to generate embed URLs');
+                }
+
+                console.log('Received embed URLs:', data);
+                showStatus('Loading dashboard and chat...', 'loading');
+
+                // Embed dashboard
+                if (data.dashboard_embedUrl) {
+                    await embedDashboard(data.dashboard_embedUrl);
+                }
+
+                // Embed chat
+                if (data.chat_embedUrl) {
+                    await embedChat(data.chat_embedUrl);
+                }
+
+                // Show success message
+                showStatus('Dashboard and Chat loaded successfully! (Mode: ' + (data.mode || 'registered') + ')', 'success');
+                setTimeout(hideStatus, 3000);
+
+                loadButton.textContent = 'Reload Dashboard & Chat';
+                loadButton.disabled = false;
+
+            } catch (error) {
+                console.error('Error:', error);
+                showStatus('Error: ' + error.message, 'error');
+                loadButton.disabled = false;
+                
+                // Show placeholders again on error
+                dashboardPlaceholder.style.display = 'block';
+                chatPlaceholder.style.display = 'block';
+            }
+        }
+
+        // Load user info when page loads
+        loadUserInfo();
+
+        loadButton.addEventListener('click', loadContent);
+    </script>
+</body>
+</html>

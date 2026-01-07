@@ -1,0 +1,21 @@
+order_id,order_date,customer_id,customer_name,region,country,state,city,product_category,product_name,quantity,unit_price,total_amount,discount,profit,sales_rep,payment_method
+1001,2025-01-02,C001,Acme Corp,North America,USA,California,San Francisco,Electronics,Laptop Pro 15,5,1299.99,6499.95,0.05,1950.00,John Smith,Credit Card
+1002,2025-01-02,C002,TechStart Inc,North America,USA,New York,New York,Electronics,Wireless Mouse,25,29.99,749.75,0.10,187.44,Sarah Johnson,PayPal
+1003,2025-01-03,C003,Global Solutions,Europe,UK,England,London,Office Supplies,Desk Chair Executive,10,349.99,3499.90,0.15,874.98,Michael Brown,Wire Transfer
+1004,2025-01-03,C004,Innovation Labs,Asia,Japan,Tokyo,Tokyo,Electronics,4K Monitor 27inch,8,599.99,4799.92,0.08,1199.98,Emily Chen,Credit Card
+1005,2025-01-04,C005,DataCorp,North America,Canada,Ontario,Toronto,Software,Analytics Suite Pro,3,2499.99,7499.97,0.20,1874.99,John Smith,Wire Transfer
+1006,2025-01-04,C006,SmartBiz Ltd,Europe,Germany,Bavaria,Munich,Office Supplies,Standing Desk,6,799.99,4799.94,0.10,1199.99,Sarah Johnson,Credit Card
+1007,2025-01-05,C007,CloudTech,North America,USA,Texas,Austin,Software,Cloud Storage 1TB,50,99.99,4999.50,0.05,1499.85,Michael Brown,Credit Card
+1008,2025-01-05,C008,RetailMax,Asia,Singapore,Singapore,Singapore,Electronics,Tablet 10inch,15,449.99,6749.85,0.12,1687.46,Emily Chen,PayPal
+1009,2025-01-06,C009,Enterprise Co,Europe,France,Ile-de-France,Paris,Furniture,Conference Table,2,1899.99,3799.98,0.15,949.99,John Smith,Wire Transfer
+1010,2025-01-06,C010,StartupHub,North America,USA,Washington,Seattle,Electronics,Mechanical Keyboard,30,149.99,4499.70,0.08,1124.93,Sarah Johnson,Credit Card
+1011,2025-01-07,C011,MegaCorp,Asia,China,Shanghai,Shanghai,Software,Project Management Tool,20,199.99,3999.80,0.10,999.95,Michael Brown,Wire Transfer
+1012,2025-01-07,C012,TechVentures,Europe,Spain,Madrid,Madrid,Office Supplies,Printer Laser Color,4,899.99,3599.96,0.05,1079.99,Emily Chen,Credit Card
+1013,2025-01-08,C001,Acme Corp,North America,USA,California,Los Angeles,Electronics,Webcam HD Pro,12,89.99,1079.88,0.10,269.97,John Smith,Credit Card
+1014,2025-01-08,C013,BuildRight,North America,USA,Florida,Miami,Furniture,Ergonomic Chair,8,449.99,3599.92,0.12,899.98,Sarah Johnson,PayPal
+1015,2025-01-09,C014,FinanceFirst,Europe,UK,Scotland,Edinburgh,Software,Accounting Software,5,1299.99,6499.95,0.15,1624.99,Michael Brown,Wire Transfer
+1016,2025-01-09,C015,MediaGroup,Asia,South Korea,Seoul,Seoul,Electronics,Studio Headphones,20,199.99,3999.80,0.08,999.95,Emily Chen,Credit Card
+1017,2025-01-10,C016,HealthTech,North America,Canada,Quebec,Montreal,Office Supplies,Whiteboard Large,7,299.99,2099.93,0.10,524.98,John Smith,Credit Card
+1018,2025-01-10,C017,EduSmart,Europe,Netherlands,North Holland,Amsterdam,Software,E-Learning Platform,10,499.99,4999.90,0.20,1249.98,Sarah Johnson,Wire Transfer
+1019,2025-01-11,C018,AutoMotive Inc,North America,USA,Michigan,Detroit,Electronics,Dash Camera 4K,25,179.99,4499.75,0.05,1349.93,Michael Brown,Credit Card
+1020,2025-01-11,C019,FoodChain,Asia,India,Maharashtra,Mumbai,Office Supplies,Filing Cabinet,5,399.99,1999.95,0.10,499.99,Emily Chen,PayPal
